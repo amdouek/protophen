@@ -1,6 +1,6 @@
 # ProToPhen
 
-**A foundation model for predicting cellular responses to de novo-designed proteins.**
+**Project spec for predicting cellular responses to de novo-designed proteins.**
 
 ## Overview
 

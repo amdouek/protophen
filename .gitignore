@@ -189,3 +189,28 @@ temp/
 # Keep .gitkeep files
 !.gitkeep
 !**/.gitkeep
+# ---------------------------------------------------------------------------
+# ORF feasibility study: ignore the heavy regenerable artefacts (handled by the
+# rules above), but keep the small reviewable outputs under version control.
+# Git will not descend into an ignored directory, so each level is re-included.
+# ---------------------------------------------------------------------------
+!studies/orf_feasibility/results/
+studies/orf_feasibility/results/*
+!studies/orf_feasibility/results/report/
+!studies/orf_feasibility/results/report/*.png
+!studies/orf_feasibility/results/report/*.md
+!studies/orf_feasibility/results/benchmark/
+!studies/orf_feasibility/results/benchmark/*.csv
+!studies/orf_feasibility/results/benchmark/*.json
+!studies/orf_feasibility/results/benchmark_cheap/
+!studies/orf_feasibility/results/benchmark_cheap/*.csv
+!studies/orf_feasibility/results/splits/
+!studies/orf_feasibility/results/splits/splits_log.json
+!studies/orf_feasibility/results/splits/clusters.tsv
+!studies/orf_feasibility/results/dataset/
+!studies/orf_feasibility/results/dataset/filter_log.json
+!studies/orf_feasibility/results/dataset/constructs.csv
+
+# regenerable NCBI response cache
+studies/orf_feasibility/results/dataset/ncbi_cache/
+!studies/orf_feasibility/results/splits/splits.csv

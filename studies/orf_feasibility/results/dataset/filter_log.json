@@ -1,0 +1,37 @@
+{
+  "prot_match_min": 95.0,
+  "n_features": 722,
+  "feature_cols_first_last": [
+    "X_1",
+    "X_722"
+  ],
+  "00_joined": {
+    "wells": 81660,
+    "constructs": 15131
+  },
+  "01_pert_type_trt": {
+    "wells": 76050,
+    "constructs": 15126
+  },
+  "02_taxon_human": {
+    "wells": 75880,
+    "constructs": 15092
+  },
+  "03_coding_transcript": {
+    "wells": 72095,
+    "constructs": 14345
+  },
+  "04_prot_match_ge_95": {
+    "wells": 58750,
+    "constructs": 11704
+  },
+  "06_min_2_replicates": {
+    "wells": 58750,
+    "constructs": 11704
+  },
+  "consensus_nan_fraction": 0.0,
+  "n_constructs_final": 11704,
+  "n_genes_final": 10250,
+  "n_transcripts_final": 10690,
+  "replicate_wells_median": 5.0
+}

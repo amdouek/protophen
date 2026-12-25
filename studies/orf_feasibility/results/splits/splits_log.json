@@ -1,0 +1,30 @@
+{
+  "min_seq_id": 0.3,
+  "coverage": 0.8,
+  "n_folds": 5,
+  "seed": 42,
+  "n_sequences": 11694,
+  "n_clusters": 7775,
+  "cluster_size_max": 123,
+  "cluster_size_median": 1.0,
+  "n_singleton_clusters": 5935,
+  "pct_in_singletons": 50.75252266119378,
+  "fold_sizes_homology": {
+    "0": 2339,
+    "1": 2339,
+    "2": 2339,
+    "3": 2339,
+    "4": 2338
+  },
+  "fold_sizes_random": {
+    "0": 2360,
+    "1": 2357,
+    "2": 2306,
+    "3": 2404,
+    "4": 2267
+  },
+  "mean_test_frac_with_train_homolog": {
+    "random": 0.450399833997069,
+    "homology": 0.0
+  }
+}
