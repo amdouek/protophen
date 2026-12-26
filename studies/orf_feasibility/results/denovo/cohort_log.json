@@ -1,0 +1,37 @@
+{
+  "toxsyn_read_qc": {
+    "reads": 7286,
+    "clean_cds_kept": 3187,
+    "pct_kept": 43.7,
+    "toxic_pct_kept": 27.5,
+    "toxic_pct_discarded": 28.2,
+    "note": "reads are NGS observations with indels; kept only those starting ATG and stop-free in frame 0. Discard is unbiased with respect to toxicity (see the two rates above)."
+  },
+  "qc": {
+    "input": 15187,
+    "dropped_nonstandard_residues": 101,
+    "dropped_too_short": 0,
+    "after_dedup": 15084
+  },
+  "BitsToBinders": {
+    "n": 12000,
+    "length_min": 80,
+    "length_median": 80,
+    "length_max": 80,
+    "n_toxic": null,
+    "pct_toxic": null
+  },
+  "ToxSynFilter": {
+    "n": 3084,
+    "length_min": 20,
+    "length_median": 36,
+    "length_max": 38,
+    "n_toxic": 850,
+    "pct_toxic": 27.6
+  },
+  "toxicity_label": {
+    "derived": true,
+    "rule": "padj < 0.05 and log2FoldChange < -1.0",
+    "note": "upstream `label` column lives in a 2.96 GB bundle not pulled here"
+  }
+}

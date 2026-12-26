@@ -1,0 +1,11 @@
+{
+  "backend": "fast",
+  "n_constructs": 11704,
+  "n_active": 9423,
+  "pct_active": 80.51,
+  "fdr": 0.05,
+  "null_size": 1000,
+  "map_median_active": 0.011932878049968846,
+  "map_median_inactive": 0.00033735440357338223,
+  "published_expectation_pct": 56
+}

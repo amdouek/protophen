@@ -1,0 +1,26 @@
+{
+  "instrument": "class",
+  "instrument_spearman_class_absent": 0.08417614817497467,
+  "thresholds": {
+    "membrane": 0.36,
+    "extracellular": 0.2,
+    "nucleus": 0.52,
+    "mitochondrion": 0.16,
+    "tf_dna_binding": 0.28,
+    "kinase": 0.08,
+    "cytoskeleton": 0.16
+  },
+  "reference": {
+    "orf_whole_library_homology": 0.109,
+    "orf_class_absent_mean": 0.04941890358037093
+  },
+  "excluded_cohorts": [
+    "ToxSynFilter"
+  ],
+  "n_estimated": 12000,
+  "pred_advantage_mean": {
+    "BitsToBinders": 0.0543
+  },
+  "pred_advantage_spread": 0.1239,
+  "caveat": "rho = 0.084 on the deciding regime: the instrument clears the floor but explains well under 1% of rank variance. These are weak priors, not predictions."
+}

@@ -61,6 +61,15 @@ def parse_args() -> argparse.Namespace:
 # Metrics
 # ---------------------------------------------------------------------------
 
+def per_construct_ranks(pred: np.ndarray, true: np.ndarray) -> np.ndarray:
+    """Rank of each construct's own profile among all test profiles (1 = best)."""
+    p = pred / np.linalg.norm(pred, axis=1, keepdims=True).clip(min=1e-12)
+    t = true / np.linalg.norm(true, axis=1, keepdims=True).clip(min=1e-12)
+    sim = p @ t.T
+    diag = np.diag(sim)[:, None]
+    return (sim > diag).sum(axis=1) + 1
+
+
 def retrieval_metrics(pred: np.ndarray, true: np.ndarray) -> dict[str, float]:
     """Rank each construct's true profile against all others by cosine to its prediction."""
     p = pred / np.linalg.norm(pred, axis=1, keepdims=True).clip(min=1e-12)
@@ -147,6 +156,7 @@ def main() -> None:
     )
 
     rows: list[dict] = []
+    rank_rows: list[pd.DataFrame] = []   # per-construct ranks, for the class analysis (A3)
 
     for rep in reps:
         path = args.representations / f"{rep}.npz"
@@ -193,6 +203,17 @@ def main() -> None:
                     rec.update(r2_metrics(pred, Yte, train_mean))
                     rows.append(rec)
 
+                    # per-construct ranks for A3 (class analysis). Recorded for the
+                    # fitted model and, below, for its shuffled control on the same split.
+                    te_ids = [ids[i] for i in np.flatnonzero(te)]
+                    rk = per_construct_ranks(pred, Yte)
+                    rank_rows.append(pd.DataFrame({
+                        "Metadata_JCP2022": te_ids, "representation": rep, "gate": gate,
+                        "regime": regime, "fold": int(f), "arm": "model",
+                        "rank": rk, "n_test": int(te.sum()),
+                        "rank_pct": rk / int(te.sum()),
+                    }))
+
                     # --- controls, computed on the identical split ---
                     # global-mean predictor: the floor
                     mean_pred = np.repeat(train_mean[None, :], te.sum(), axis=0)
@@ -213,6 +234,14 @@ def main() -> None:
                     rec_s.update(r2_metrics(pred_s, Yte, train_mean))
                     rows.append(rec_s)
 
+                    rk_s = per_construct_ranks(pred_s, Yte)
+                    rank_rows.append(pd.DataFrame({
+                        "Metadata_JCP2022": te_ids, "representation": rep, "gate": gate,
+                        "regime": regime, "fold": int(f), "arm": "shuffled",
+                        "rank": rk_s, "n_test": int(te.sum()),
+                        "rank_pct": rk_s / int(te.sum()),
+                    }))
+
                 sub = [r for r in rows if r["representation"] == rep
                        and r["gate"] == gate and r["regime"] == regime]
                 if sub:
@@ -225,6 +254,12 @@ def main() -> None:
     # ---------------- write ----------------
     res = pd.DataFrame(rows)
     res.to_csv(args.outdir / "results.csv", index=False)
+
+    if rank_rows:
+        rk = pd.concat(rank_rows, ignore_index=True)
+        rk.to_csv(args.outdir / "per_construct_ranks.csv.gz", index=False,
+                  compression="gzip")
+        print(f"per-construct ranks: {len(rk):,} rows -> per_construct_ranks.csv.gz")
 
     agg = (res.groupby(["representation", "gate", "regime"])
               .agg(**{c: (c, "mean") for c in

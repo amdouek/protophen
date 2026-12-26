@@ -1,0 +1,14 @@
+{
+  "representation": "esm2_meanvar",
+  "regime": "homology",
+  "gate": "all",
+  "n_constructs": 11579,
+  "n_perm": 10000,
+  "mean_d": -0.11096398049670049,
+  "corr_d_log_length": -0.014840809830554982,
+  "corr_d_log_profile_norm": -0.1818197311200491,
+  "var_explained_by_length_pct": 0.02,
+  "var_explained_by_norm_pct": 3.31,
+  "min_class_size": 200,
+  "note": "advantage = -(mean d in-class - mean d out-of-class); d = rank_pct(model) - rank_pct(shuffled); positive advantage means better predicted. Permutation is over class labels."
+}

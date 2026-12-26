@@ -1,0 +1,12 @@
+{
+  "method": "knn_esm",
+  "k": 25,
+  "rep": "esm2_mean",
+  "n_reference": 11579,
+  "mean_roc_auc": 0.8524,
+  "mean_lift": 4.94,
+  "denovo": {
+    "n": 15084,
+    "median_top_score": 0.56
+  }
+}

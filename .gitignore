@@ -214,3 +214,54 @@ studies/orf_feasibility/results/*
 # regenerable NCBI response cache
 studies/orf_feasibility/results/dataset/ncbi_cache/
 !studies/orf_feasibility/results/splits/splits.csv
+
+# ORF feasibility study: follow-up arms (DEVIATIONS Addendum A).
+# Heavy artefacts stay ignored (residues.f16 is 30.7 GB, the GO obo is 32 MB,
+# the mygene cache and well-level AP are regenerable).
+# Each directory must be re-included before any file inside it can be:
+# line 198 excludes every direct child of results/, and git will not descend
+# into an excluded directory to find a negated file.
+!studies/orf_feasibility/results/activity/
+!studies/orf_feasibility/results/benchmark_gated/
+!studies/orf_feasibility/results/probe/
+!studies/orf_feasibility/results/classes/
+!studies/orf_feasibility/results/annotation/
+!studies/orf_feasibility/results/report/FOLLOWUPS.md
+!studies/orf_feasibility/results/activity/activity.csv
+!studies/orf_feasibility/results/activity/activity_log.json
+!studies/orf_feasibility/results/benchmark_gated/*.csv
+!studies/orf_feasibility/results/benchmark_gated/*.json
+!studies/orf_feasibility/results/probe/probe_results.csv
+!studies/orf_feasibility/results/probe/probe_summary.csv
+!studies/orf_feasibility/results/probe/probe_log.json
+!studies/orf_feasibility/results/classes/class_effects.csv
+!studies/orf_feasibility/results/classes/class_log.json
+!studies/orf_feasibility/results/annotation/annotations.csv
+!studies/orf_feasibility/results/annotation/annotation_log.json
+studies/orf_feasibility/results/annotation/mygene_cache/
+studies/orf_feasibility/results/annotation/go-basic.obo
+studies/orf_feasibility/results/residues/
+studies/orf_feasibility/results/activity/well_ap.csv.gz
+studies/orf_feasibility/results/**/per_construct_ranks.csv*
+
+# Generalisation, binning, competence and de novo arms (DEVIATIONS Addenda B, C).
+!studies/orf_feasibility/results/generalisation/
+!studies/orf_feasibility/results/binning/
+!studies/orf_feasibility/results/competence/
+!studies/orf_feasibility/results/denovo/
+!studies/orf_feasibility/results/report/DENOVO.md
+!studies/orf_feasibility/results/generalisation/loco.csv
+!studies/orf_feasibility/results/generalisation/distance_curve.csv
+!studies/orf_feasibility/results/generalisation/generalisation_log.json
+!studies/orf_feasibility/results/binning/*.csv
+!studies/orf_feasibility/results/binning/*.json
+!studies/orf_feasibility/results/competence/*.csv
+!studies/orf_feasibility/results/competence/*.json
+!studies/orf_feasibility/results/denovo/denovo_cohorts.csv
+!studies/orf_feasibility/results/denovo/denovo_competence.csv
+!studies/orf_feasibility/results/denovo/*.json
+# regenerable or heavy
+studies/orf_feasibility/results/denovo/representations/
+studies/orf_feasibility/results/denovo/denovo_sequences.csv
+studies/orf_feasibility/results/denovo/denovo.fasta
+studies/orf_feasibility/results/generalisation/*.csv.gz

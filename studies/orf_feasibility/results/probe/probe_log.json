@@ -1,0 +1,16 @@
+{
+  "d_model": 256,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "batch": 32,
+  "max_epochs": 20,
+  "patience": 4,
+  "dropout": 0.1,
+  "cap": 1024,
+  "n_constructs": 11694,
+  "regimes": [
+    "homology",
+    "random"
+  ],
+  "seed": 42
+}

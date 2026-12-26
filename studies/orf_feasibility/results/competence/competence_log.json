@@ -1,0 +1,18 @@
+{
+  "instruments": [
+    "constant",
+    "length",
+    "nn_distance",
+    "class",
+    "combined"
+  ],
+  "n_class_present": 11579,
+  "n_class_absent": 17322,
+  "verdict": "best instrument on class_absent: combined (rho=0.1008)",
+  "beats_constant": [
+    "class",
+    "combined",
+    "length",
+    "nn_distance"
+  ]
+}

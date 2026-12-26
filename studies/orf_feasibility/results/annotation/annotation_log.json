@@ -1,0 +1,26 @@
+{
+  "n_constructs": 11704,
+  "n_with_go": 11588,
+  "pct_with_go": 99.01,
+  "median_go_terms": 67,
+  "class_sizes": {
+    "membrane": 5709,
+    "extracellular": 2721,
+    "nucleus": 4713,
+    "mitochondrion": 1353,
+    "tf_dna_binding": 696,
+    "kinase": 716,
+    "cytoskeleton": 1430
+  },
+  "min_class_size": 200,
+  "underpowered": [],
+  "classes": {
+    "membrane": "GO:0016020",
+    "extracellular": "GO:0005576",
+    "nucleus": "GO:0005634",
+    "mitochondrion": "GO:0005739",
+    "tf_dna_binding": "GO:0003700",
+    "kinase": "GO:0016301",
+    "cytoskeleton": "GO:0005856"
+  }
+}

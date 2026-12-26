@@ -1,10 +1,8 @@
 {
   "reps": [
-    "length",
-    "aa_comp",
-    "physchem",
+    "esm2_meanvar",
     "esm2_mean",
-    "esm2_meanvar"
+    "physchem"
   ],
   "alpha_grid": [
     1.0,

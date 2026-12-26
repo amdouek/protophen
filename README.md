@@ -2,7 +2,81 @@
 
 **Project spec for predicting cellular responses to de novo-designed proteins.**
 
-## Overview
+## Project status — 2026-12-26
+
+**Rescoped brief.** The platform described below was built on an untested
+assumption: that a protein's design parameters predict the cellular phenotype
+it evokes. Since 2026-12-25 the work has been to test that assumption on the
+most favourable data that exists — the JUMP-CP ORF arm, 11,704 natural human
+proteins overexpressed in U2OS and profiled by Cell Painting — and then to ask
+what, if anything, transfers to de novo designs. The framework code below
+predates the rescope and has not yet been revised against it.
+
+Study: [`studies/orf_feasibility/`](studies/orf_feasibility/).
+Pre-registration: [`README.md`](studies/orf_feasibility/README.md).
+Every deviation, failed instrument and withdrawn claim:
+[`DEVIATIONS.md`](studies/orf_feasibility/DEVIATIONS.md).
+Results: [`results/report/`](studies/orf_feasibility/results/report/).
+
+**Headline.** Sequence carries real but very small information about the
+phenotype overexpression evokes — about **22% of the way from chance to perfect
+retrieval** under homology-disjoint splits, at **R² ≈ 0.006**. The premise is
+not false. It is also not actionable at this effect size, and no existing
+dataset can settle it for de novo proteins.
+
+### Findings ledger
+
+Each row was pre-specified before it ran. Negative results are kept.
+
+| # | Question | Verdict | Key number |
+|---|---|---|---|
+| 1 | Does sequence predict ORF overexpression phenotype at all, homology-controlled? | **Yes, weakly** | ESM-2 mean+var: top-1 **8.0× chance**, rank %ile 0.391; shuffled control 0.500 |
+| 2 | Is R² the right endpoint? | **No** | R² median 0.0065 while retrieval is 8× chance — retrieval moves, R² does not |
+| 3 | Does restricting to phenotypically active constructs sharpen it? | **Inconclusive** | Gate calls 80.5% active vs published ~56%; gated 12.6× (p=1.9e−5) but the test set changes too |
+| 4 | Is the signal the same thing Protify's residue-level probe models? | **No** | Attention probe 0.3845 vs matched ridge 0.4002 (5/5 folds, p=0.0013); R² unchanged (p=0.19). Protify's pooled-embedding collapse does not reproduce here |
+| 5 | Which functional classes drive it? | **TF/DNA-binding, extracellular** | Survive length + magnitude adjustment at q=0.038 / 0.041; length explains 0.0% of variance |
+| 6 | Does the model need to have *seen* the family? | **Partly** | Removing a whole class costs 31.2% vs 7.9% for equal-size random removal; **68.8% survives** |
+| 7 | Can embedding distance-from-training predict per-design competence? | **No — withdrawn** | Spearman ρ = +0.115, p = 0.75 across deciles. My own proposed instrument; it failed |
+| 8 | Can de novo designs be binned into ORF functional classes by sequence? | **Yes, on natural proteins** | k-NN binning validates at mean ROC AUC **0.852**, 4.94× precision lift (TF: 0.972, 12.96×) |
+| 9 | Does that binning beat the alternatives as a competence estimator? | **Yes, and it is still nearly useless** | class ρ=0.084 (p=0.0048) beats distance (0.025, n.s.) and constant; MAE improves by 0.0009 |
+| 10 | What does that predict for real de novo designs? | **~10–15% of chance-to-perfect** | Bits-to-Binders: 0.0543 advantage (10.9%); independent LOCO route gives ~15% |
+| 11 | Does embedding distance flag designs as out-of-domain? | **No** | De novo median NN distance 0.0178–0.0292 vs ORF-internal 0.0124 — *inside* the natural manifold while categorically out of length support |
+
+Cohorts: Bits-to-Binders (n=12,000, 80 aa, CAR-T readouts) and ToxSynFilter
+(n=3,084, 20–38 aa, 27.6% toxic). ToxSynFilter was excluded from estimation —
+shorter than every one of 11,694 ORF constructs — a call made on length support
+before analysis and independently corroborated when its binning collapsed to
+96.7% nucleus.
+
+### What this currently licenses
+
+- A de novo design of a functional class represented in the ORF library retains
+  roughly **half** of an already small sequence-to-morphology signal.
+- Nothing per-design. The spread of per-design estimates (0.124) is more than
+  twice the cohort mean (0.054).
+- No applicability-domain argument built on embedding distance (finding 11).
+
+### What it does not
+
+Nobody has run Cell Painting on de novo designed proteins. Every number above
+is an extrapolation from natural proteins — ToxSynFilter is the wrong organism,
+Bits-to-Binders the wrong endpoint. **The output of this phase is a
+specification for the experiment that would settle it**, which is the case for
+generating that dataset rather than inferring around its absence.
+
+### Open
+
+- Structural binning via Foldseek — named in advance as the stronger method
+  where sequence identity is absent; not yet run.
+- Exploratory: does predicted phenotypic magnitude track ToxSynFilter toxicity?
+  Expected to fail; cheap.
+- Repo: strip the serving/registry/monitoring layer, fix the 722-vs-1500
+  feature-dimension constant, the leaky split helpers, and three `torch.load`
+  calls missing `weights_only`.
+
+---
+
+## Overview — original design (pre-rescope)
 
 ProToPhen is an experimental-computational platform for:
 

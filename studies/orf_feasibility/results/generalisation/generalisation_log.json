@@ -1,0 +1,17 @@
+{
+  "rep": "esm2_meanvar",
+  "dist_rep": "esm2_mean",
+  "n_constructs": 11579,
+  "classes_tested": [
+    "membrane",
+    "extracellular",
+    "nucleus",
+    "mitochondrion",
+    "tf_dna_binding",
+    "kinase",
+    "cytoskeleton"
+  ],
+  "min_class_size": 200,
+  "n_dist_bins": 10,
+  "seed": 42
+}
