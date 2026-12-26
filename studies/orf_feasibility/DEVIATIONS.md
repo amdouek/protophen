@@ -749,3 +749,255 @@ It does not license per-design triage, and C3 stands: nobody has run Cell
 Painting on de novo designs, so none of this has been checked against ground
 truth. The honest output of Addendum C is a specification for the experiment
 that would settle it.
+
+---
+
+# Addendum E — structural binning, and a viability threshold
+
+Lettered E, not D: D1-D3 already name the original deviations above.
+
+Written 2026-12-27, before any structure was downloaded, folded or compared.
+Adopts one methodological import from Oakes & Pachter (bioRxiv 2026.12.18.775337,
+PING), discussed in E0.
+
+---
+
+## E0 — A viability threshold, and the rule that sub-threshold effects are kept
+
+PING separates two questions that this study has so far answered together and
+ad hoc: *which method wins*, and *is the winner good enough to act on*. They
+pre-declare two thresholds a prediction must clear together to be called
+viable. We adopt the practice, not their numbers, which are for a different
+endpoint in a different modality.
+
+Two thresholds are defined here. They apply from E1 onward.
+
+### (a) Triage viability — is an estimate good enough to act on a single design?
+
+A method is **triage-viable** only if it clears both:
+
+1. **Magnitude.** Mean rank-percentile advantage over chance >= 0.25, i.e. at
+   least halfway from chance to perfect retrieval.
+2. **Resolution.** The standard deviation of per-design estimates is less than
+   half the cohort mean advantage, so that an individual design's estimate
+   carries information beyond the cohort's.
+
+Where the study stands against this, as of Addendum C:
+
+| | value | threshold | |
+|---|---:|---:|---|
+| ORF whole-library advantage | 0.1090 (21.9%) | >= 0.25 | **fail** |
+| Bits-to-Binders per-design SD vs mean | 0.1239 vs 0.0543 (2.3x) | < 0.5x | **fail** |
+
+Nothing produced so far is triage-viable, and the second failure is the worse
+of the two: per-design spread is more than twice the cohort mean, so only
+cohort-level statements are supportable. This is already the conclusion
+recorded in the C-note; E0 only makes the bar explicit in advance.
+
+### (b) Material usefulness — is an analytical intervention worth carrying forward?
+
+Most of what we now do is not a new predictor but a change to the analysis: a
+gate, a pooling scheme, a representation, a transformation. For these, a
+separate and much lower bar:
+
+An intervention is **materially useful** if, on the homology-disjoint regime,
+it improves the primary endpoint by **>= 20% relative**, with consistent sign in
+**>= 4 of 5 folds** and paired **p < 0.05**.
+
+These numbers are calibrated so that past results land where our judgement
+already placed them, which is stated plainly because it matters: this is a
+**formalisation of judgement already exercised, not an independent test of it**.
+Its value is for decisions not yet made.
+
+| past intervention | relative change | verdict under (b) |
+|---|---:|---|
+| Activity gate (`esm2_mean`, top-1 over chance 7.2x -> 12.6x) | +75% | passes — but flagged, because gating changes the test set too |
+| Attention probe vs matched ridge (advantage 0.0998 -> 0.1155) | +15.7% | fails, though p = 0.0013 |
+| `class` instrument vs constant (MAE 0.2521 -> 0.2512) | +0.04% | fails decisively, though p = 0.0048 |
+
+### (c) The standing rule: sub-threshold effects are kept
+
+**A result that fails either threshold is recorded, reported and reasoned
+from. It is not discarded, and failure is not treated as a null result.**
+
+The reason is empirical rather than principled generosity. Every substantive
+thing this study knows about the statistical shape of these data came from
+effects far below any viability bar: that retrieval moves while R-squared does
+not (A1/benchmark); that the paired design was needed to avoid a half-artefact
+mitochondrial finding (A3); that embedding distance anti-predicts competence
+(C2); that de novo designs sit inside the natural manifold while being out of
+length support (C-note). None of those would have cleared a threshold. All of
+them changed what we did next.
+
+A threshold therefore governs **what we may act on**, never **what we may
+learn from**. Reports must state both: the effect, and which thresholds it
+fails.
+
+---
+
+## E1 — Does structure succeed where sequence identity fails?
+
+C1 named structural comparison as the method that *should* work when sequence
+identity is absent, and did not run it. This is that test.
+
+### The question
+
+De novo designs have no family lineage at the sequence level; that is why C1's
+k-NN binning on ESM-2 embeddings is suspect for them even though it validates
+at mean ROC AUC 0.852 on natural proteins. Structural similarity is the
+standard recourse when sequence identity is gone. Does it actually bin better
+on the regime where sequence binning is weakest?
+
+### Materials
+
+- **ORF structures:** AlphaFold DB human proteome, `UP000005640_9606_HUMAN_v6`.
+  Predicted structures of *reference* proteins, not of the cloned constructs.
+- **De novo structures:** ESMFold (`facebook/esmfold_v1`), folded locally.
+- **Comparison:** Foldseek 11.b853a93, 3Di+AA structural alignment.
+
+### ORF construct to AFDB structure mapping
+
+AFDB is UniProt-keyed; our constructs are keyed on RefSeq transcript (D-series
+rationale: keying on gene symbol mislabels the expressed protein). Rather than
+an ID-mapping service, map **by sequence**, with MMseqs2 (already in use for the
+splits): search each construct sequence against the AFDB entry sequences and
+keep the best hit at **>= 95% identity and >= 90% coverage**.
+
+This has the property we want: the match quality *is* the mapping quality, it
+needs no external ID service, and constructs whose AFDB structure is of a
+different isoform fail the threshold and are excluded rather than silently
+mismatched. The number excluded is reported, not assumed small.
+
+### Design
+
+Identical in every other respect to C1, so that the comparison is paired:
+
+- k = 25 nearest neighbours, as in C1.
+- Vote weighted by **TM-score** (primary; scale-free and alignment-based),
+  with foldseek E-value as a sensitivity arm.
+- Validated on the **same homology-disjoint folds and the same constructs** as
+  C1, restricted to constructs that have a qualifying structure.
+- **C1's sequence k-NN is re-run on that same restricted subset**, so the
+  head-to-head is on identical constructs and folds. Without this the
+  comparison is between different test sets and means nothing.
+- Metrics as in C1: ROC AUC, average precision, prevalence-matched
+  precision / recall / F1 / lift.
+
+### Pre-specified readings
+
+1. **Structure beats sequence** — mean ROC AUC gain >= 0.03 with >= 5 of 7
+   classes improving. C1's hypothesis is confirmed; structural binning is
+   carried into the C2 competence benchmark and the de novo estimate is
+   recomputed with it.
+2. **Structure is equivalent** — within +/- 0.03. The two encode the same
+   information for this task; ESM-2 already carries what structure would add.
+   Reported and stopped.
+3. **Structure is worse.** Checked against the predictor-mismatch control
+   below before any conclusion is drawn.
+
+Under the E0(b) bar, reading 1 is *materially useful* only if the gain is also
+>= 20% relative on the primary endpoint. A gain that is real but smaller is
+recorded as real and smaller.
+
+### Controls, all pre-specified
+
+- **Predictor mismatch.** ORF structures come from AlphaFold2, de novo from
+  ESMFold. Fold a random 300 ORF proteins of length <= 500 with ESMFold and
+  compare their foldseek similarity profiles against the AFDB originals. If
+  ESMFold-to-AFDB similarity is systematically below AFDB-to-AFDB for the same
+  pairs, the de novo application is confounded and its effect size is withheld
+  or corrected, not reported as-is.
+- **Shuffled labels.** Class labels permuted, binning re-run; expect ROC AUC
+  0.5. Any departure indicates leakage through the fold structure.
+- **argmax concentration.** As in C1, the ORF held-out argmax distribution is
+  reported alongside the de novo one, because argmax over unbalanced multilabel
+  is concentrated even on natural proteins. C1 recorded an error made by
+  omitting this; it is not omitted again.
+- **Confidence gate.** ESMFold mean pLDDT per design; designs below 70 flagged,
+  with a sensitivity arm excluding them.
+
+### A failure mode predicted in advance
+
+ToxSynFilter peptides are 20-38 aa. ESMFold on peptides this short is expected
+to return low-confidence, largely disordered predictions. **If mean pLDDT < 70
+for more than half of ToxSynFilter, structural binning is declared inapplicable
+to that cohort and no numbers are reported for it**, rather than reporting
+numbers whose precision the structures do not support. ToxSynFilter is already
+excluded from estimation on length support (C0); this would be a second,
+independent reason.
+
+### Scale, decided before results
+
+If ESMFold throughput makes 15,084 designs infeasible on this hardware, the
+cohort is reduced to a **random 3,000 Bits-to-Binders designs (fixed seed) plus
+all of ToxSynFilter**. That decision is made on measured throughput alone,
+before any binning result is seen, and the chosen n is recorded here.
+
+### What E1 cannot establish
+
+C3 stands unchanged. Structural binning, however it performs, is still
+validated only against *natural* proteins and still predicts a quantity —
+retrieval competence — that has never been measured for a de novo design.
+Nobody has run Cell Painting on one. E1 can change which instrument we would
+use; it cannot supply the ground truth that no instrument currently has.
+
+---
+
+## E1-note (a) — scale and units, recorded before any binning result
+
+Two things fixed before the first structure was compared. Both concern how E1
+is run, not what it found; no binning, retrieval or class result had been
+computed when this was written.
+
+### Scale revised upward, on throughput alone
+
+E1 pre-specified a fallback to "a random 3,000 Bits-to-Binders designs (fixed
+seed) plus all of ToxSynFilter" if full-cohort folding proved infeasible, with
+the decision to rest on measured throughput alone.
+
+The first throughput measurement, one sequence at a time, gave **1.86 s per
+80 aa design**, putting the full 12,000 at ~6.2 h in one uninterrupted run,
+which this environment cannot hold. The fallback was taken on that basis.
+
+Folding four equal-length designs per batch then measured **0.46 s per
+design** — 4x faster — which puts the complete 15,084-design cohort at ~1.9 h
+across resumable chunks. The scale is therefore revised back up to the **full
+cohort: all 12,000 Bits-to-Binders and all 3,084 ToxSynFilter designs.**
+
+This stays inside the pre-specified rule: the decision rests on measured
+throughput only, and was made before any binning result was seen. The 3,000
+already selected under the fallback are a subset of the full cohort, so no
+folding is discarded. Recorded because a scale decided in advance and then
+changed is exactly the kind of move that should be visible rather than silent.
+
+### pLDDT is on a 0-1 scale in this build
+
+E1 sets a confidence gate at "mean pLDDT < 70". This `transformers` build
+(5.27.1) emits pLDDT in **0-1 units**, not the conventional 0-100 — confirmed
+independently in the PDB B-factor column, which ranges 0.2-0.7 rather than
+20-70. The gate is therefore applied as **0.70**. The threshold is unchanged;
+only its units are restated.
+
+## E1-note (b) — a predicted failure mode is inverted (provisional)
+
+E1 predicted, in advance, that ToxSynFilter's 20-38 aa peptides would fold to
+low confidence and that structural binning would likely be inapplicable to that
+cohort, with a gate declared so the cohort could be dropped cleanly.
+
+The first structures invert this. On an initial handful, **ToxSynFilter folds
+to high confidence (~0.8-0.9) and Bits-to-Binders to low (~0.59, below the 0.70
+gate)**. In hindsight the direction is unsurprising — a short designed
+amphipathic helix is precisely what a folding model predicts confidently, while
+an 80 aa de novo binder has a tertiary fold it can be unsure about — but it is
+the opposite of what was written down, and the prediction is recorded as failed
+rather than reworded.
+
+The consequence matters for E1: the gate was designed to drop the cohort that
+is already excluded on length support, and instead it threatens the **primary**
+cohort, the one carrying the de novo estimate. If most Bits-to-Binders designs
+fall below 0.70, structural binning is unreliable precisely where we wanted it.
+
+This note is **provisional** — it rests on six structures. It is written now,
+before the full table exists, so that the prediction's failure is on the record
+ahead of the number that settles it. Final confidence distributions, and what
+they do to the gate, follow in the E-note.
