@@ -1,0 +1,10 @@
+{
+  "stages": {
+    "featselect": "studies/orf_feasibility/results/stages/consensus_featselect.parquet",
+    "sphering": "studies/orf_feasibility/results/stages/consensus_sphering.parquet",
+    "harmony": "studies/orf_feasibility/results/dataset/consensus.parquet"
+  },
+  "n_constructs": 11694,
+  "seed": 42,
+  "runtime_seconds": 104.3
+}

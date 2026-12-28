@@ -1,0 +1,23 @@
+{
+  "n_structures": 3339,
+  "n_constructs_with_structure": 3525,
+  "gate_pass": 3267,
+  "gate_pass_frac": 0.9268,
+  "n_cohort": 3243,
+  "k": 25,
+  "mean_roc_auc": {
+    "afdb_bits": 0.7942,
+    "afdb_tm": 0.6542,
+    "esm_seq": 0.828,
+    "prostt5": 0.799
+  },
+  "class_counts": {
+    "membrane": 1575,
+    "extracellular": 772,
+    "nucleus": 1322,
+    "mitochondrion": 378,
+    "tf_dna_binding": 209,
+    "kinase": 217,
+    "cytoskeleton": 374
+  }
+}

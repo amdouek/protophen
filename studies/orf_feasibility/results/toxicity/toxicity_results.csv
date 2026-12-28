@@ -1,0 +1,9 @@
+test,kind,n,statistic,p_value,n_pos
+magnitude_vs_effect,spearman,3080,-0.18177130637446157,2.7374698136503957e-24,
+magnitude_vs_toxic,auc,3084,0.5730617726051925,3.4036991398238097e-10,850.0
+length_vs_effect,spearman,3080,-0.014103489727693519,0.4339600830458906,
+magnitude_vs_length,spearman,3084,-0.0338954186948501,0.05981996830967465,
+competence_vs_effect,spearman,0,,,
+competence_vs_toxic,auc,0,,,0.0
+SHUFFLED_magnitude_vs_effect,spearman,3080,0.004087067185315908,0.8206322216621187,
+magnitude_vs_effect_PARTIAL_on_length,partial_spearman,3080,-0.1823713227254384,1.927092926025017e-24,

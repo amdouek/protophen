@@ -1,0 +1,7 @@
+{
+  "n_designs": 3084,
+  "toxic_rate": 0.27561608300907914,
+  "alpha": 100000.0,
+  "magnitude_orf_median": 1.2751751050698559,
+  "magnitude_denovo_median": 1.409603984155079
+}

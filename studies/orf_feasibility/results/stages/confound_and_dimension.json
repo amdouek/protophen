@@ -1,0 +1,34 @@
+{
+  "n_permutations": 200,
+  "seed": 0,
+  "cluster_batch_confound": {
+    "n_constructs": 11694,
+    "n_batches": 79,
+    "n_multi_member_clusters": 1840,
+    "observed_frac_single_batch": 0.11195652173913044,
+    "permuted_frac_single_batch_mean": 0.014728260869565217,
+    "permuted_frac_single_batch_sd": 0.002879409169336871,
+    "enrichment_fold": 7.601476014760149,
+    "permutation_p": 0.0
+  },
+  "effective_dimension": {
+    "featselect": {
+      "nominal_dim": 722,
+      "participation_ratio": 21.239541378859922,
+      "pcs_for_80pct_var": 52,
+      "pcs_for_95pct_var": 272
+    },
+    "sphering": {
+      "nominal_dim": 722,
+      "participation_ratio": 97.57721459562076,
+      "pcs_for_80pct_var": 172,
+      "pcs_for_95pct_var": 422
+    },
+    "harmony": {
+      "nominal_dim": 722,
+      "participation_ratio": 102.9809500722671,
+      "pcs_for_80pct_var": 178,
+      "pcs_for_95pct_var": 431
+    }
+  }
+}

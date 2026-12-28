@@ -265,3 +265,46 @@ studies/orf_feasibility/results/denovo/representations/
 studies/orf_feasibility/results/denovo/denovo_sequences.csv
 studies/orf_feasibility/results/denovo/denovo.fasta
 studies/orf_feasibility/results/generalisation/*.csv.gz
+
+# Addendum E structural binning: keep the small mapping/validation tables,
+# never the bulk predicted structures. The directory must be re-included
+# first — git will not descend into an excluded directory to find a negation.
+!studies/orf_feasibility/results/structures/
+studies/orf_feasibility/results/structures/*
+!studies/orf_feasibility/results/structures/*.csv
+!studies/orf_feasibility/results/structures/*.json
+
+# Addendum E results. Directory re-included first, as above.
+!studies/orf_feasibility/results/structural_binning/
+!studies/orf_feasibility/results/structural_binning/*.csv
+!studies/orf_feasibility/results/structures/denovo_fold/
+studies/orf_feasibility/results/structures/denovo_fold/*
+!studies/orf_feasibility/results/structures/denovo_fold/fold_confidence.csv
+!studies/orf_feasibility/results/structures/denovo_fold/random1k_cohort.csv
+!studies/orf_feasibility/results/structures/denovo_fold/cohort_selection.csv
+!studies/orf_feasibility/results/structures/denovo_fold/fold_log.json
+
+# Addendum F. Each results subdirectory must be re-included BEFORE its files:
+# git will not descend into an excluded directory to find a negated path.
+# results/stages holds two 48 MB consensus parquets that are rebuilt by
+# script 26 from the public profiles, so only the small tables are kept.
+!studies/orf_feasibility/results/stages/
+studies/orf_feasibility/results/stages/*
+!studies/orf_feasibility/results/stages/*.csv
+!studies/orf_feasibility/results/stages/*.json
+
+!studies/orf_feasibility/results/stratify/
+!studies/orf_feasibility/results/stratify/*.csv
+!studies/orf_feasibility/results/stratify/*.json
+
+!studies/orf_feasibility/results/ladder/
+!studies/orf_feasibility/results/ladder/*.csv
+!studies/orf_feasibility/results/ladder/*.json
+
+!studies/orf_feasibility/results/shrinkage/
+!studies/orf_feasibility/results/shrinkage/*.csv
+!studies/orf_feasibility/results/shrinkage/*.json
+
+!studies/orf_feasibility/results/toxicity/
+!studies/orf_feasibility/results/toxicity/*.csv
+!studies/orf_feasibility/results/toxicity/*.json

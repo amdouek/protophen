@@ -22,7 +22,7 @@ import argparse, os, sys, time, json
 import pandas as pd
 
 SEED_DEFAULT = 0
-N_B2B_DEFAULT = 12000  # revised up from 3000: batched throughput 0.46 s/design (see E1-note)
+N_B2B_DEFAULT = 3000  # sufficiency, not throughput — see E1-note (c)
 PLDDT_GATE = 0.70  # E1 gate of "70", in this build's 0-1 units
 
 
@@ -54,6 +54,11 @@ def main() -> int:
     sel = pd.concat([tox, b2b], ignore_index=True)
     sel["id"] = sel["id"].astype(str)
 
+    # Record which designs this invocation selected. The reported pLDDT gate
+    # used --n-b2b 1000 --seed 1, preserved alongside as random1k_cohort.csv;
+    # without a manifest the folded set is only recoverable by listing pdb/.
+    sel.to_csv(os.path.join(a.out_dir, "cohort_selection.csv"), index=False)
+
     done = {f[:-4] for f in os.listdir(pdb_dir) if f.endswith(".pdb")}
     todo = sel[~sel.id.isin(done)].copy()
     print(f"selected {len(sel)} (ToxSyn {len(tox)}, B2B {len(b2b)}); "
@@ -66,6 +71,12 @@ def main() -> int:
     todo = todo.sort_values(["length", "id"]).reset_index(drop=True)
 
     tok = AutoTokenizer.from_pretrained(a.model_dir)
+    # float32, not fp16. Half precision makes this build's pTM step fail:
+    # compute_tm() does (weighted == max(weighted)).nonzero()[0], which is
+    # empty once fp16 puts a NaN in `weighted`, so every design raises
+    # IndexError before a structure is written. The safeguard against the
+    # earlier out-of-memory crash is serialisation plus one instance at a
+    # time, not precision. See E1-note (f).
     model = EsmForProteinFolding.from_pretrained(a.model_dir, dtype=torch.float32).eval()
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     model = model.to(dev)

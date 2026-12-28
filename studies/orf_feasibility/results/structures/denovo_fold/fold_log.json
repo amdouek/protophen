@@ -1,0 +1,12 @@
+{
+  "selected": 4084,
+  "n_b2b": 1000,
+  "n_toxsyn": 3084,
+  "seed": 0,
+  "device": "mps",
+  "plddt_gate": 0.7,
+  "plddt_scale": "0-1 (this transformers build)",
+  "folded_this_run": 194,
+  "remaining": 0,
+  "sec_per_design": 2.203
+}

@@ -1,0 +1,46 @@
+{
+  "k": 25,
+  "n_reference": 3968,
+  "representation": "ProstT5 3Di via foldseek",
+  "median_structural_neighbours": 25.0,
+  "queries_with_zero_neighbours": 4,
+  "mean_roc_auc": {
+    "struct_bits": 0.8257285714285713,
+    "struct_unweighted": 0.8039857142857143,
+    "esm_seq": 0.8310714285714287,
+    "struct_shuffled": 0.5078571428571428
+  },
+  "mean_gain_vs_seq": -0.0271,
+  "classes_improved": 1,
+  "e1_reading": "2: equivalent",
+  "argmax_struct_unweighted": {
+    "membrane": 0.5066,
+    "nucleus": 0.3871,
+    "extracellular": 0.0587,
+    "kinase": 0.035,
+    "mitochondrion": 0.0073,
+    "cytoskeleton": 0.0053
+  },
+  "argmax_esm_seq": {
+    "membrane": 0.4894,
+    "nucleus": 0.4095,
+    "extracellular": 0.0607,
+    "mitochondrion": 0.0186,
+    "kinase": 0.0144,
+    "cytoskeleton": 0.0073
+  },
+  "argmax_true": {
+    "membrane": 0.5665,
+    "nucleus": 0.2608,
+    "extracellular": 0.1139,
+    "cytoskeleton": 0.027,
+    "mitochondrion": 0.0262,
+    "kinase": 0.0055
+  },
+  "denovo": {
+    "n": 6084,
+    "n_scored": 5272,
+    "zero_neighbours": 812,
+    "median_top_score": 0.56
+  }
+}

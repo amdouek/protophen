@@ -1,0 +1,15 @@
+{
+  "stage1_wells": 58750,
+  "stage1_constructs": 11704,
+  "featselect_wells_matched": 58750,
+  "featselect_constructs": 11704,
+  "featselect_nan_fraction": 0.0,
+  "sphering_wells_matched": 58750,
+  "sphering_constructs": 11704,
+  "sphering_nan_fraction": 0.0,
+  "sphering_same_name_abs_r_median": 0.8121657771900455,
+  "sphering_same_name_abs_r_frac_above_0.9": 0.17,
+  "n_compartment_groups": 3,
+  "n_measurement_groups": 9,
+  "n_channel_groups": 16
+}

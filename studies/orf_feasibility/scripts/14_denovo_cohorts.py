@@ -5,11 +5,19 @@ Stage 14: assemble the published de novo design cohorts (DEVIATIONS Addendum C).
 Two cohorts, neither of which has Cell Painting data -- nobody has run Cell
 Painting on de novo designs, which is the gap this whole study is circling:
 
-  ToxSynFilter  Chang & Zhang, bioRxiv 2026 (wilkelab/ToxSynFilter)
+  ToxSynFilter  "Designing de-novo proteins with low host-cell toxicity
+                through protein language model screening", bioRxiv 2026,
+                doi:10.64898/2026.12.04.771467 (wilkelab/ToxSynFilter).
                 ~7,300 BindCraft-designed peptides, pooled depletion assay in
                 *E. coli*. Toxicity from DESeq2 log2 fold change.
+                Author list unconfirmed as of 2026-12-28; an earlier version
+                of this docstring attributed it to "Chang & Zhang", which
+                could not be verified against the preprint.
 
-  BitsToBinders Kosonocky et al., Mol Syst Biol 2026 (kosonocky/bits-to-binders)
+  BitsToBinders Kosonocky et al., "Validation and analysis of 12,000 AI-driven
+                CAR-T designs in the Bits to Binders competition",
+                Mol Syst Biol 22, 1688-1712 (2026),
+                doi:10.1038/s44320-026-00246-1 (kosonocky/bits-to-binders).
                 12,000 CD20-targeting binders, 80 aa each, CAR-T functional
                 readouts in human T cells.
 
